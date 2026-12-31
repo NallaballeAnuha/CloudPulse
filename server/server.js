@@ -1,18 +1,23 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const incidentRoutes = require("./routes/incidentRoutes");
 require("dotenv").config();
 
 const app = express();
 
 const serviceRoutes = require("./routes/serviceRoutes");
+const healthCheckRoutes = require("./routes/healthCheckRoutes");
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
+
 //Routes
 app.use("/api/services", serviceRoutes);
+app.use("/api/health-checks", healthCheckRoutes);
+app.use("/api/incidents", incidentRoutes);
 
 // Welcome API
 app.get("/", (req, res) => {
