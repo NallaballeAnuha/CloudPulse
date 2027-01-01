@@ -1,6 +1,7 @@
 const Service = require("../models/Service");
 const mongoose = require("mongoose");
-
+const HealthCheck = require("../models/HealthCheck");
+const Incident = require("../models/Incident");
 // Validate HTTP and HTTPS URLs
 const isValidUrl = (value) => {
   try {
@@ -182,7 +183,7 @@ const deleteService = async (req, res) => {
       });
     }
 
-    const service = await Service.findByIdAndDelete(id);
+    const service = await Service.findById(id);
 
     if (!service) {
       return res.status(404).json({
@@ -191,9 +192,16 @@ const deleteService = async (req, res) => {
       });
     }
 
+    await Promise.all([
+      HealthCheck.deleteMany({ service: id }),
+      Incident.deleteMany({ service: id })
+    ]);
+
+    await Service.findByIdAndDelete(id);
+
     return res.status(200).json({
       success: true,
-      message: "Service deleted successfully"
+      message: "Service and related records deleted successfully"
     });
 
   } catch (error) {

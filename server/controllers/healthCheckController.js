@@ -2,11 +2,19 @@ const Service = require("../models/Service");
 const HealthCheck = require("../models/HealthCheck");
 const Incident = require("../models/Incident");
 const checkServiceHealth = require("../services/healthCheckService");
+const mongoose = require("mongoose");
 
 // Perform health check
 const runHealthCheck = async (req, res) => {
   try {
-    const service = await Service.findById(req.params.id);
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+  return res.status(400).json({
+    success: false,
+    message: "Invalid service ID"
+  });
+}
+
+const service = await Service.findById(req.params.id);
 
     if (!service) {
       return res.status(404).json({
