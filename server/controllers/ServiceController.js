@@ -1,6 +1,21 @@
 const Service = require("../models/Service");
+const mongoose = require("mongoose");
 
-// 1. Add a new service
+// Validate HTTP and HTTPS URLs
+const isValidUrl = (value) => {
+  try {
+    const url = new URL(value);
+
+    return (
+      ["http:", "https:"].includes(url.protocol) &&
+      Boolean(url.hostname)
+    );
+  } catch {
+    return false;
+  }
+};
+
+// Create a new service
 const createService = async (req, res) => {
   try {
     const { name, url, description } = req.body;
@@ -12,49 +27,67 @@ const createService = async (req, res) => {
       });
     }
 
+    if (!isValidUrl(url)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid HTTP or HTTPS URL"
+      });
+    }
+
     const service = await Service.create({
       name,
       url,
       description
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "Service created successfully",
       data: service
     });
 
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message
     });
   }
 };
 
-// 2. Get all services
+// Get all services
 const getServices = async (req, res) => {
   try {
-    const services = await Service.find().sort({ createdAt: -1 });
+    const services = await Service.find().sort({
+      createdAt: -1
+    });
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       count: services.length,
       data: services
     });
 
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message
     });
   }
 };
 
-// 3. Get one service
+// Get service by ID
 const getServiceById = async (req, res) => {
   try {
-    const service = await Service.findById(req.params.id);
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID"
+      });
+    }
+
+    const service = await Service.findById(id);
 
     if (!service) {
       return res.status(404).json({
@@ -63,25 +96,53 @@ const getServiceById = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       data: service
     });
 
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message
     });
   }
 };
 
-// 4. Update a service
+// Update service
 const updateService = async (req, res) => {
   try {
+    const { id } = req.params;
+    const { name, url, description } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID"
+      });
+    }
+
+    if (!name || !url) {
+      return res.status(400).json({
+        success: false,
+        message: "Service name and URL are required"
+      });
+    }
+
+    if (!isValidUrl(url)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid HTTP or HTTPS URL"
+      });
+    }
+
     const service = await Service.findByIdAndUpdate(
-      req.params.id,
-      req.body,
+      id,
+      {
+        name,
+        url,
+        description
+      },
       {
         new: true,
         runValidators: true
@@ -95,24 +156,33 @@ const updateService = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Service updated successfully",
       data: service
     });
 
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message
     });
   }
 };
 
-// 5. Delete a service
+// Delete service
 const deleteService = async (req, res) => {
   try {
-    const service = await Service.findByIdAndDelete(req.params.id);
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service ID"
+      });
+    }
+
+    const service = await Service.findByIdAndDelete(id);
 
     if (!service) {
       return res.status(404).json({
@@ -121,13 +191,13 @@ const deleteService = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Service deleted successfully"
     });
 
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message
     });

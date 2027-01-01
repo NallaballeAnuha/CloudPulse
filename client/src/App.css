@@ -274,3 +274,234 @@ footer {
     padding: 20px;
   }
 }
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-btn:hover {
+  background: #15803d;
+}
+
+.service-form {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  margin: 25px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.service-form h2 {
+  font-size: 20px;
+}
+
+.service-form input,
+.service-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8dee9;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+}
+
+.service-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.service-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-btn:hover {
+  background: #15803d;
+}
+
+.service-form {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  margin: 25px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-heading,
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-form h2 {
+  font-size: 20px;
+}
+
+.service-form input,
+.service-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8dee9;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+}
+
+.service-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.service-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.edit-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+.cancel-btn {
+  background: #64748b;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+}
+.incident-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.incident-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.incident-actions button {
+  font-size: 12px;
+}
+.history-btn {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.history-btn:hover {
+  background: #6d28d9;
+}
+
+.service-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.chart-container {
+  background: #ffffff;
+  padding: 20px;
+  margin-top: 25px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+}
+
+.chart-container h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #1e293b;
+}
