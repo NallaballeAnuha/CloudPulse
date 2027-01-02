@@ -116,7 +116,7 @@ Prerequisites
 
 1. Clone the Repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/NallaballeAnuha/CloudPulse
 cd CloudPulse
 
 2. Install Backend Dependencies
@@ -254,7 +254,6 @@ Note: Code0 was used for inspection and analysis during these five documented ac
 ### 4. Monitoring History and Response-Time Chart
 ![History](screenshots/history.png)
 
-Screenshots will be added to the repository.
 
 Known Limitations
 
