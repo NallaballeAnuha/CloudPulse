@@ -138,6 +138,10 @@ p {
 .stat-card h2 {
   margin-top: 10px;
   font-size: 27px;
+  color: #111827;
+}
+.stat-card p{
+  color: #374151
 }
 
 .content-card {
@@ -152,6 +156,7 @@ p {
 .section-heading h2 {
   margin-bottom: 7px;
   font-size: 19px;
+  color: #111827;
 }
 
 .section-heading > span {
