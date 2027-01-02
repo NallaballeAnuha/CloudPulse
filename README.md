@@ -243,7 +243,7 @@ Note: Code0 was used for inspection and analysis during these five documented ac
 ### Project Demo Video
 
 [Watch CloudPulse Demo](https://1drv.ms/v/c/0EDBA0A7E12A018A/IQCo9YMDWjEAQ77lBVlaMOaTAcyHTSl-y7iGH5CfZCslxWw?e=iIYJ4r)
-**Video quality:** For better clarity, open the video in OneDrive and select 1080p or the highest available playback quality. You can also watch in full screen.
+**Video quality:** 1028p.For better clarity, open the video in OneDrive and select 1028p or the highest available playback quality. You can also watch in full screen.
 
 
 ## Screenshots and Demonstration
