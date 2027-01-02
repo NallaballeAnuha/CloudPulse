@@ -240,6 +240,11 @@ Outcome: Improved understanding of frontend state management and identified pote
 
 Note: Code0 was used for inspection and analysis during these five documented activities. No files were modified or deleted by Code0 during these reviews. Implementation and testing were independently handled in the project.
 
+### Project Demo Video
+
+[Watch CloudPulse Demo](https://1drv.ms/v/c/0EDBA0A7E12A018A/IQCo9YMDWjEAQ77lBVlaMOaTAcgIqt8XIZpHDxy3gTreWGY?e=MddoUg)
+
+
 ## Screenshots and Demonstration
 
 ### 1. Dashboard Overview
